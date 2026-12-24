@@ -1,0 +1,11 @@
+{
+  "name": "epc-mis",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "mis": "mis"
+  },
+  "dependencies": {
+    "make-it-so": "github:runsascoded/make-it-so#838616467c137aedf0839d05dd91231650625381"
+  }
+}

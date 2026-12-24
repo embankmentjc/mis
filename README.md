@@ -1,0 +1,30 @@
+# EPC's make-it-so
+
+The Embankment Preservation Coalition's [make-it-so] deployment, at [mis.embankment.org]. Board members ask for changes to [embankment.org] by email (`www@mis.embankment.org`) or on the web; an agent makes them on a branch of the site's private repo, with a preview, and a publisher approves them to go live.
+
+This repo holds only EPC's configuration; make-it-so is a dependency, pinned by commit ([config repos]).
+
+- `make-it-so.jsonc`: the deployment: admins, who may prompt sessions, the site (`www`), its repos, editable paths, previews, prompt and limits
+- `wrangler.jsonc`: EPC's Cloudflare settings: account, route, email senders, D1 databases and R2 bucket. The deployment is live, so none of these names may change
+- `package.json`: the make-it-so commit
+- `pnpm-workspace.yaml`: `overrides` pinning make-it-so's dependencies to its own lockfile's versions (written by `pnpm mis lock`), so a build here is the build make-it-so tested; a deploy refuses any drift
+- `.envrc` (not committed, mode 600): `CLOUDFLARE_API_TOKEN` (account-owned, "make-it-so deploy") and `CLOUDFLARE_ACCOUNT_ID`
+
+## Deploying
+
+```bash
+pnpm install
+pnpm mis lock && pnpm install    # after bumping make-it-so in package.json
+pnpm mis deploy --dry-run        # build everything; upload and migrate nothing
+pnpm mis deploy                  # migrate both databases, build, and upload the committed code
+pnpm mis wr -- <args>            # wrangler as EPC's deploy token, on the merged Worker config
+```
+
+Docker builds the sandbox image; without it here, use a VM's: `DOCKER_HOST=ssh://<host> pnpm mis deploy`. A real deploy refuses uncommitted changes.
+
+Secrets live on the Worker (`pnpm mis wr -- secret put <name>`): `SESSION_SECRET`, `ANTHROPIC_API_KEY`, `GITHUB_TOKEN`, `DISCORD_WEBHOOK_URL`. Email reaches the Worker through an Email Routing rule for `www@mis.embankment.org`, with subaddressing on (replies go to `www+<session>@mis.embankment.org`).
+
+[make-it-so]: https://github.com/runsascoded/make-it-so
+[config repos]: https://github.com/runsascoded/make-it-so#deploying
+[mis.embankment.org]: https://mis.embankment.org
+[embankment.org]: https://embankment.org
