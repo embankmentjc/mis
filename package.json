@@ -6,6 +6,6 @@
     "mis": "mis"
   },
   "dependencies": {
-    "make-it-so": "github:runsascoded/make-it-so#838616467c137aedf0839d05dd91231650625381"
+    "make-it-so": "github:runsascoded/make-it-so#f2d2026a35fa6791a42493e75aca5c96c4c2ce4a"
   }
 }
