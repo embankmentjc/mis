@@ -1,11 +1,11 @@
 // EPC's make-it-so Worker, in EPC's own Cloudflare account, apart from the site's Workers (`epc-www`,
-// `epc-www-preview`) and databases. Only what EPC owns: `mis` adds make-it-so's part (its code, bindings, assets and
-// the sandbox container). Deploy with `mis deploy`. Secrets are set on the Worker, never here:
+// `epc-www-preview`) and databases. Only what EPC owns: `mkit` adds make-it-so's part (its code, bindings, assets and
+// the sandbox container). Deploy with `mkit deploy`. Secrets are set on the Worker, never here:
 // SESSION_SECRET, ANTHROPIC_API_KEY, GITHUB_TOKEN, DISCORD_WEBHOOK_URL (`src/worker/env.ts`).
 {
   // Pinned, so a shell set up for another org's account can't deploy there.
   "account_id": "b49396b0d833802fc9aa568c91e7e15c",
-  // `mis` also receives the site's email (Email Routing's MX records); a Worker's custom domain sits beside those.
+  // `edit.embankment.org` also receives the site's email (Email Routing's MX records); a Worker's custom domain sits beside those.
   "routes": [{ "pattern": "edit.embankment.org", "custom_domain": true }],
   // Sign-in codes come from MAIL_FROM, and replies to email sessions from the site's address.
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["signin@edit.embankment.org", "site@edit.embankment.org"] }],

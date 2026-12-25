@@ -1,6 +1,6 @@
 // The Embankment Preservation Coalition's make-it-so deployment: embankment.org, make-it-so's reference site
-// (https://github.com/runsascoded/make-it-so). Deployed with the `wrangler.jsonc` beside it (`mis deploy`); locally,
-// `mis dev` runs it.
+// (https://github.com/runsascoded/make-it-so). Deployed with the `wrangler.jsonc` beside it (`mkit deploy`); locally,
+// `mkit dev` runs it.
 {
   "org": "Embankment Preservation Coalition",
   "url": "https://edit.embankment.org",
