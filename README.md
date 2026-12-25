@@ -1,6 +1,6 @@
 # EPC's make-it-so
 
-The Embankment Preservation Coalition's [make-it-so] deployment, at [mis.embankment.org]. Board members ask for changes to [embankment.org] by email (`www@mis.embankment.org`) or on the web; an agent makes them on a branch of the site's private repo, with a preview, and a publisher approves them to go live.
+The Embankment Preservation Coalition's [make-it-so] deployment, at [edit.embankment.org]. Board members ask for changes to [embankment.org] by email (`site@edit.embankment.org`) or on the web; an agent makes them on a branch of the site's private repo, with a preview, and a publisher approves them to go live.
 
 This repo holds only EPC's configuration; make-it-so is a dependency, pinned by commit ([config repos]).
 
@@ -22,9 +22,9 @@ pnpm mis wr -- <args>            # wrangler as EPC's deploy token, on the merged
 
 Docker builds the sandbox image; without it here, use a VM's: `DOCKER_HOST=ssh://<host> pnpm mis deploy`. A real deploy refuses uncommitted changes.
 
-Secrets live on the Worker (`pnpm mis wr -- secret put <name>`): `SESSION_SECRET`, `ANTHROPIC_API_KEY`, `GITHUB_TOKEN`, `DISCORD_WEBHOOK_URL`. Email reaches the Worker through an Email Routing rule for `www@mis.embankment.org`, with subaddressing on (replies go to `www+<session>@mis.embankment.org`).
+Secrets live on the Worker (`pnpm mis wr -- secret put <name>`): `SESSION_SECRET`, `ANTHROPIC_API_KEY`, `GITHUB_TOKEN`, `DISCORD_WEBHOOK_URL`. Email reaches the Worker through an Email Routing rule for `site@edit.embankment.org` (Email Routing subdomain `edit.embankment.org`, also onboarded for Email Sending), with subaddressing on (replies go to `site+<session>@edit.embankment.org`).
 
 [make-it-so]: https://github.com/runsascoded/make-it-so
 [config repos]: https://github.com/runsascoded/make-it-so#deploying
-[mis.embankment.org]: https://mis.embankment.org
+[edit.embankment.org]: https://edit.embankment.org
 [embankment.org]: https://embankment.org

@@ -6,10 +6,10 @@
   // Pinned, so a shell set up for another org's account can't deploy there.
   "account_id": "b49396b0d833802fc9aa568c91e7e15c",
   // `mis` also receives the site's email (Email Routing's MX records); a Worker's custom domain sits beside those.
-  "routes": [{ "pattern": "mis.embankment.org", "custom_domain": true }],
+  "routes": [{ "pattern": "edit.embankment.org", "custom_domain": true }],
   // Sign-in codes come from MAIL_FROM, and replies to email sessions from the site's address.
-  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["signin@mis.embankment.org", "www@mis.embankment.org"] }],
-  "vars": { "MAIL_FROM": "make-it-so <signin@mis.embankment.org>" },
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["signin@edit.embankment.org", "site@edit.embankment.org"] }],
+  "vars": { "MAIL_FROM": "make-it-so <signin@edit.embankment.org>" },
   // The Worker keeps make-it-so's default name, `make-it-so`. The databases' and bucket's names are make-it-so's
   // defaults too, spelled out because EPC's are live: a change of default mustn't rename them.
   "d1_databases": [
