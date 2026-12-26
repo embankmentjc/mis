@@ -22,7 +22,7 @@ pnpm mkit wr -- <args>            # wrangler as EPC's deploy token, on the merge
 
 Docker builds the sandbox image; without it here, use a VM's: `DOCKER_HOST=ssh://<host> pnpm mkit deploy`. A real deploy refuses uncommitted changes.
 
-Secrets live on the Worker (`pnpm mkit wr -- secret put <name>`): `SESSION_SECRET`, `ANTHROPIC_API_KEY`, `GITHUB_TOKEN`, `DISCORD_WEBHOOK_URL`. Email reaches the Worker through an Email Routing rule for `site@edit.embankment.org` (Email Routing subdomain `edit.embankment.org`, also onboarded for Email Sending), with subaddressing on (replies go to `site+<session>@edit.embankment.org`).
+Secrets live on the Worker (`pnpm mkit wr -- secret put <name>`): `SESSION_SECRET`, `ANTHROPIC_API_KEY`, `GITHUB_TOKEN`, `DISCORD_WEBHOOK_URL`, and `LOGIN_CLIENT_SECRET` (the `epc-make-it-so` client on EPC's sign-in broker, auth.embankment.org, for "Sign in with Google"; emailed codes stay on beside it). Email reaches the Worker through an Email Routing rule for `site@edit.embankment.org` (Email Routing subdomain `edit.embankment.org`, also onboarded for Email Sending), with subaddressing on (replies go to `site+<session>@edit.embankment.org`).
 
 [make-it-so]: https://github.com/runsascoded/make-it-so
 [config repos]: https://github.com/runsascoded/make-it-so#deploying

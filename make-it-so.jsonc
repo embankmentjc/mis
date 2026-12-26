@@ -5,6 +5,9 @@
   "org": "Embankment Preservation Coalition",
   "url": "https://edit.embankment.org",
   "admins": ["ryan@embankment.org"],
+  // "Sign in with Google" through EPC's sign-in broker (repo embankmentjc/auth; client `epc-make-it-so`, secret
+  // `LOGIN_CLIENT_SECRET` on the Worker), beside emailed codes: several board members' addresses aren't Google accounts.
+  "loginHost": { "issuer": "https://auth.embankment.org", "clientId": "epc-make-it-so", "name": "Google", "emailCodes": true },
   // Every board member has `www:propose` (Members), so any of them CC'd on or added to a session can prompt it.
   "sessions": { "prompters": "members" },
   "sites": {
